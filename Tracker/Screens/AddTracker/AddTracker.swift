@@ -97,7 +97,7 @@ final class AddTrackerController: UIViewController {
         collectionView.keyboardDismissMode = .onDrag
         collectionView.alwaysBounceVertical = true
         collectionView.register(TextFieldCell.self, forCellWithReuseIdentifier: TextFieldCell.identifier)
-        collectionView.register(OptionCell.self, forCellWithReuseIdentifier: OptionCell.identifier)
+        collectionView.register(TrackerFormOptionCell.self, forCellWithReuseIdentifier: TrackerFormOptionCell.identifier)
         collectionView.dataSource = self
         collectionView.delegate = self
         
@@ -118,8 +118,8 @@ final class AddTrackerController: UIViewController {
         dismiss(animated: true)
     }
     
-    @objc private func nameChanged(_ sender: UITextField) {
-        trackerName = sender.text ?? ""
+    private func nameChanged(_ text: String) {
+        trackerName = text
         let isFilled = !trackerName.isEmpty && selectedCategory != nil && !selectedDays.isEmpty
         createButton.isEnabled = isFilled
         createButton.backgroundColor = isFilled ? .black : .ypGray
@@ -145,29 +145,25 @@ extension AddTrackerController: UICollectionViewDataSource {
                 for: indexPath) as? TextFieldCell else {
                 return UICollectionViewCell()
             }
-            cell.textField.text = trackerName
-            cell.textField.addTarget(self, action: #selector(nameChanged(_:)), for: .editingChanged)
+            cell.configure(text: trackerName)
+            cell.onTextChanged = { [weak self] text in
+                self?.nameChanged(text)
+            }
             return cell
         }
-        
+
         guard let cell = collectionView.dequeueReusableCell(
-            withReuseIdentifier: OptionCell.identifier,
-            for: indexPath) as? OptionCell else {
+            withReuseIdentifier: TrackerFormOptionCell.identifier,
+            for: indexPath) as? TrackerFormOptionCell else {
             return UICollectionViewCell()
         }
-        
-        cell.titleLabel.text = options[indexPath.row]
-        
-        let subtitle = indexPath.row == 0 ? selectedCategory : scheduleText
-        cell.subtitleLabel.text = subtitle
-        cell.subtitleLabel.isHidden = (subtitle == nil)
-        
-        let isLast = indexPath.row == options.count - 1
-        cell.separator.isHidden = isLast
-        cell.contentView.layer.maskedCorners = isLast
-            ? [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
-            : [.layerMinXMinYCorner, .layerMaxXMinYCorner]
-        
+
+        cell.configure(
+            title: options[indexPath.row],
+            subtitle: indexPath.row == 0 ? selectedCategory : scheduleText,
+            isLast: indexPath.row == options.count - 1
+        )
+
         return cell
     }
 }
