@@ -17,7 +17,30 @@ final class MainScreenViewController: UIViewController{
     var visibleCategories: [TrackerCategory] = []  // категории для выбранной даты
     var completedTrackers: [TrackerRecord] = []
     var completedTrackerIds: Set<UUID> = []   // id трекеров, выполненных в currentDate
+
+    // MARK: - Stores (работа с базой)
+    private let trackerStore: TrackerStore
+    private let trackerCategoryStore: TrackerCategoryStore
+    private let trackerRecordStore: TrackerRecordStore
+
+    // MARK: - Initialization
+    init(
+        trackerStore: TrackerStore,
+        trackerCategoryStore: TrackerCategoryStore,
+        trackerRecordStore: TrackerRecordStore
+    ) {
+        self.trackerStore = trackerStore
+        self.trackerCategoryStore = trackerCategoryStore
+        self.trackerRecordStore = trackerRecordStore
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
+    
+    // MARK: - ViewDidLoad
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -30,7 +53,10 @@ final class MainScreenViewController: UIViewController{
         setDatePicker()
         
         setCollection()
-        updatePlaceholder()
+
+        trackerStore.delegate = self    // стор будет сообщать экрану об изменениях
+        trackerRecordStore.delegate = self
+        reloadFromStore()   // загружаем то, что уже лежит в базе
     }
     
     // MARK: функции элементов
@@ -92,7 +118,7 @@ final class MainScreenViewController: UIViewController{
     }
     
     @objc private func buttonTapped(_ sender: UIButton) {
-        let addTracker = AddTrackerController()
+        let addTracker = AddTrackerController(trackerCategoryStore: trackerCategoryStore)
         addTracker.modalPresentationStyle = .pageSheet
         if let sheet = addTracker.sheetPresentationController {
             sheet.detents = [.large()]
@@ -166,17 +192,15 @@ final class MainScreenViewController: UIViewController{
         // нельзя отмечать будущие даты
         guard Calendar.current.startOfDay(for: currentDate) <= Date() else { return }
         
-        if isCompleted(tracker) {
-            // убираем отметку: создаём новый массив без этой записи
-            completedTrackers = completedTrackers.filter {
-                !($0.trackerId == tracker.id && Calendar.current.isDate($0.date, inSameDayAs: currentDate))
+        do {
+            if isCompleted(tracker) {
+                try trackerRecordStore.removeRecord(trackerId: tracker.id, date: currentDate)
+            } else {
+                try trackerRecordStore.addRecord(TrackerRecord(trackerId: tracker.id, date: currentDate))
             }
-        } else {
-            completedTrackers = completedTrackers + [TrackerRecord(trackerId: tracker.id, date: currentDate)]
+        } catch {
+            print("Не удалось обновить отметку: \(error)")
         }
-        
-        updateCompletedIds()
-        collectionView.reloadData()
     }
 
     private func isCompleted(_ tracker: Tracker) -> Bool {
@@ -221,22 +245,22 @@ final class MainScreenViewController: UIViewController{
         )
     }
     
+    // MARK: - Загрузка из базы
+    private func reloadFromStore() {
+        categories = trackerStore.categories   // берём категории с трекерами из CoreData (makeTracker)
+        completedTrackers = trackerRecordStore.records
+        updateVisibleCategories()   // фильтруем по дню, reloadData, заглушка
+    }
+    
     // MARK: приём нового трекера
     private func addTracker(from newCategory: TrackerCategory) {
-        let exists = categories.contains { $0.title == newCategory.title }
-        
-        if exists {
-            // собираем НОВЫЙ массив: нужную категорию пересоздаём, остальные оставляем
-            categories = categories.map { category in
-                category.title == newCategory.title
-                    ? TrackerCategory(title: category.title,
-                                      trackers: category.trackers + newCategory.trackers)
-                    : category
+        do {
+            for tracker in newCategory.trackers {
+                try trackerStore.addTracker(tracker, categoryTitle: newCategory.title)
             }
-        } else {
-            categories = categories + [newCategory]
+        } catch {
+            print("Не удалось сохранить трекер: \(error)")
         }
-        updateVisibleCategories()
     }
 }
 
@@ -318,5 +342,20 @@ extension MainScreenViewController: UICollectionViewDelegateFlowLayout {
                         layout collectionViewLayout: UICollectionViewLayout,
                         referenceSizeForHeaderInSection section: Int) -> CGSize {
         return CGSize(width: collectionView.frame.width, height: 40)
+    }
+}
+
+// MARK: - TrackerStoreDelegate
+// когда база изменилась, перечитываем
+extension MainScreenViewController: TrackerStoreDelegate {
+    func trackerStoreDidUpdate() {
+        reloadFromStore()
+    }
+}
+
+// MARK: - TrackerRecordStoreDelegate
+extension MainScreenViewController: TrackerRecordStoreDelegate {
+    func trackerRecordStoreDidUpdate() {
+        reloadFromStore()
     }
 }

@@ -23,6 +23,17 @@ final class AddTrackerController: UIViewController {
     private var selectedEmojiIndex: Int?
     private var selectedColorIndex: Int?
 
+    private let trackerCategoryStore: TrackerCategoryStore
+
+    init(trackerCategoryStore: TrackerCategoryStore) {
+        self.trackerCategoryStore = trackerCategoryStore
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     private var scheduleText: String? {
         if selectedDays.isEmpty { return nil }
         if selectedDays.count == Weekday.allCases.count { return "Каждый день" }
@@ -301,7 +312,8 @@ extension AddTrackerController: UICollectionViewDelegateFlowLayout {
     private func openOption(at row: Int) {
         switch row {
         case 0:
-            let vc = CategoryViewController()
+            // передаём стор при открытии экрана
+            let vc = CategoryViewController(trackerCategoryStore: trackerCategoryStore)
             vc.onCategorySelected = { [weak self] name in
                 self?.selectedCategory = name
                 self?.collectionView.reloadData()

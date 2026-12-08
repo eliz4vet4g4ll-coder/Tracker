@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A088176C30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = A088176A30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		A09B8029309F3BC80091A7CD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A088176B30C09BCC006C9B90 /* TrackerDataBase.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = TrackerDataBase.xcdatamodel; sourceTree = "<group>"; };
 		A09B8012309F3BC70091A7CD /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A09B8028309F3BC80091A7CD /* TrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A09B8032309F3BC80091A7CD /* TrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -89,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				A09B8014309F3BC70091A7CD /* Tracker */,
+				A088176A30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld */,
 				A09B802B309F3BC80091A7CD /* TrackerTests */,
 				A09B8035309F3BC80091A7CD /* TrackerUITests */,
 				A09B8013309F3BC70091A7CD /* Products */,
@@ -249,6 +255,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A088176C30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -591,6 +598,19 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		A088176A30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				A088176B30C09BCC006C9B90 /* TrackerDataBase.xcdatamodel */,
+			);
+			currentVersion = A088176B30C09BCC006C9B90 /* TrackerDataBase.xcdatamodel */;
+			path = TrackerDataBase.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = A09B800A309F3BC70091A7CD /* Project object */;
 }
