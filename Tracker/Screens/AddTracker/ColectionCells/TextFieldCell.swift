@@ -8,7 +8,7 @@ final class TextFieldCell: UICollectionViewCell {
 
     // MARK: - Public Properties
 
-    /// Вызывается при каждом изменении текста в поле
+    // Вызывается при каждом изменении текста в поле
     var onTextChanged: ((String) -> Void)?
 
     // MARK: - Private Properties
@@ -27,8 +27,9 @@ final class TextFieldCell: UICollectionViewCell {
         setupUI()
     }
 
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
+        nil
     }
 
     // MARK: - Public Methods

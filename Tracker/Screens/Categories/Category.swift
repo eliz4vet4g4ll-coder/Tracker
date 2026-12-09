@@ -1,4 +1,5 @@
 import UIKit
+import Logging
 
 final class CategoryViewController: UIViewController{
     var onCategorySelected: ((String) -> Void)?
@@ -11,6 +12,21 @@ final class CategoryViewController: UIViewController{
     let tableView = UITableView()
     var categories: [String] = []
 
+    // MARK: - Store
+    private let trackerCategoryStore: TrackerCategoryStore
+
+    // MARK: - Init
+    init(trackerCategoryStore: TrackerCategoryStore) {
+        self.trackerCategoryStore = trackerCategoryStore
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        nil
+    }
+    
+    // MARK: - Layouts
     func setTextLAbel(){
         textLabel.text = "Категория"
         textLabel.font = .systemFont(ofSize: 16, weight: .medium)
@@ -54,9 +70,11 @@ final class CategoryViewController: UIViewController{
         // получаем название новой категории
         newCategory.onCategoryAdded = { [weak self] name in
             guard let self = self else { return }
-            self.categories.append(name)
-            self.tableView.reloadData()
-            self.updatePlaceholder()
+            do {
+                try self.trackerCategoryStore.addCategory(title: name)
+            } catch {
+                logger.error("Не удалось сохранить категорию:", metadata: ["error": "\(error)"])
+            }
         }
         
         present(newCategory, animated: true)
@@ -109,6 +127,15 @@ final class CategoryViewController: UIViewController{
             ])
         }
     
+    
+    // MARK: - заполняем категории из бд
+    private func reloadFromStore() {
+        categories = trackerCategoryStore.titles
+        tableView.reloadData()  // обновляем таблицу
+        updatePlaceholder()
+    }
+
+    // фоновая звезда
     func updatePlaceholder() {
             let isEmpty = categories.isEmpty
             star.isHidden = !isEmpty
@@ -124,7 +151,9 @@ final class CategoryViewController: UIViewController{
         setStar()
         setSenterText()
         setTableView()
-        updatePlaceholder()
+
+        trackerCategoryStore.delegate = self    // подписка на изменения
+        reloadFromStore()   // сразу грузим категории из бд
     }
 }
 
@@ -147,5 +176,13 @@ extension CategoryViewController: UITableViewDelegate {
         tableView.deselectRow(at: indexPath, animated: true)
         onCategorySelected?(categories[indexPath.row])
         dismiss(animated: true)
+    }
+}
+
+// MARK: - TrackerCategoryStoreDelegate
+// передаем стор при открытии
+extension CategoryViewController: TrackerCategoryStoreDelegate {
+    func trackerCategoryStoreDidUpdate() {
+        reloadFromStore()
     }
 }

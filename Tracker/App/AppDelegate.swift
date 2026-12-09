@@ -4,19 +4,12 @@
 //
 //  Created by elizabeth gall on 07.11.2026.
 //
-
 import UIKit
 
 @main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+final class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var window: UIWindow?
-
-    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        window = UIWindow()
-        window?.rootViewController = TabBarController()
-        window?.makeKeyAndVisible()
         return true
     }
 
