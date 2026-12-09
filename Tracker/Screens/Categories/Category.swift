@@ -1,4 +1,5 @@
 import UIKit
+import Logging
 
 final class CategoryViewController: UIViewController{
     var onCategorySelected: ((String) -> Void)?
@@ -20,8 +21,9 @@ final class CategoryViewController: UIViewController{
         super.init(nibName: nil, bundle: nil)
     }
 
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
+        nil
     }
     
     // MARK: - Layouts
@@ -71,7 +73,7 @@ final class CategoryViewController: UIViewController{
             do {
                 try self.trackerCategoryStore.addCategory(title: name)
             } catch {
-                print("Не удалось сохранить категорию: \(error)")
+                logger.error("Не удалось сохранить категорию:", metadata: ["error": "\(error)"])
             }
         }
         

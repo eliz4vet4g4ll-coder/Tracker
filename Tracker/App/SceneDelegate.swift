@@ -15,12 +15,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
 
         guard let windowScene = (scene as? UIWindowScene) else { return }
-        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
         window = UIWindow(windowScene: windowScene)
         window?.rootViewController = TabBarController(
-            trackerStore: appDelegate.trackerStore,
-            trackerCategoryStore: appDelegate.trackerCategoryStore,
-            trackerRecordStore: appDelegate.trackerRecordStore
+            trackerStore: DataBaseStore.shared.trackerStore,
+            trackerCategoryStore: DataBaseStore.shared.trackerCategoryStore,
+            trackerRecordStore: DataBaseStore.shared.trackerRecordStore
         )
         window?.makeKeyAndVisible()
     }
@@ -51,7 +50,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Called as the scene transitions from the foreground to the background.
         // Use this method to save data, release shared resources, and store enough scene-specific state information
         // to restore the scene back to its current state.
-        (UIApplication.shared.delegate as? AppDelegate)?.saveContext()
+        DataBaseStore.shared.saveContext()
     }
 
 
