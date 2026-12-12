@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		A088176C30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = A088176A30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld */; };
+		A0C68D6430CC6DAA002FDF26 /* InMemoryLogging in Frameworks */ = {isa = PBXBuildFile; productRef = A0C68D6330CC6DAA002FDF26 /* InMemoryLogging */; };
+		A0C68D6630CC6DAA002FDF26 /* Logging in Frameworks */ = {isa = PBXBuildFile; productRef = A0C68D6530CC6DAA002FDF26 /* Logging */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -70,6 +72,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0C68D6630CC6DAA002FDF26 /* Logging in Frameworks */,
+				A0C68D6430CC6DAA002FDF26 /* InMemoryLogging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -131,6 +135,8 @@
 			);
 			name = Tracker;
 			packageProductDependencies = (
+				A0C68D6330CC6DAA002FDF26 /* InMemoryLogging */,
+				A0C68D6530CC6DAA002FDF26 /* Logging */,
 			);
 			productName = Tracker;
 			productReference = A09B8012309F3BC70091A7CD /* Tracker.app */;
@@ -214,6 +220,9 @@
 			);
 			mainGroup = A09B8009309F3BC70091A7CD;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A0C68D6230CC6DAA002FDF26 /* XCRemoteSwiftPackageReference "swift-log" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A09B8013309F3BC70091A7CD /* Products */;
 			projectDirPath = "";
@@ -598,6 +607,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A0C68D6230CC6DAA002FDF26 /* XCRemoteSwiftPackageReference "swift-log" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-log.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.18.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A0C68D6330CC6DAA002FDF26 /* InMemoryLogging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0C68D6230CC6DAA002FDF26 /* XCRemoteSwiftPackageReference "swift-log" */;
+			productName = InMemoryLogging;
+		};
+		A0C68D6530CC6DAA002FDF26 /* Logging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0C68D6230CC6DAA002FDF26 /* XCRemoteSwiftPackageReference "swift-log" */;
+			productName = Logging;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		A088176A30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld */ = {

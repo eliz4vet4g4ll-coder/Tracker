@@ -314,7 +314,7 @@ extension AddTrackerController: UICollectionViewDelegateFlowLayout {
         switch row {
         case 0:
             // передаём стор при открытии экрана
-            let vc = CategoryViewController(trackerCategoryStore: trackerCategoryStore)
+            let vc = CategoryViewController(trackerCategoryStore: trackerCategoryStore, selectedCategory: selectedCategory) // галочка при повторном открытии 
             vc.onCategorySelected = { [weak self] name in
                 self?.selectedCategory = name
                 self?.collectionView.reloadData()
