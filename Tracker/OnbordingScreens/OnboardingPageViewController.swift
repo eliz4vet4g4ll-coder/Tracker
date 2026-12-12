@@ -1,6 +1,6 @@
 import UIKit
 
-final class OnboardingScreens: UIViewController {
+final class OnboardingPageViewController: UIViewController {
 
     // входящие данные
     private let imageName: String
@@ -65,3 +65,5 @@ final class OnboardingScreens: UIViewController {
         ])
     }
 }
+
+

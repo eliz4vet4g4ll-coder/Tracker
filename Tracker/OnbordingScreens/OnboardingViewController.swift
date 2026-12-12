@@ -1,19 +1,35 @@
 import UIKit
 
-final class TrackerPageViewController: UIPageViewController, UIPageViewControllerDataSource, UIPageViewControllerDelegate{
+final class OnboardingViewController: UIPageViewController{
     
-    var startButtun = UIButton()
+    // MARK: - Private Properties
+    private lazy var startButton: UIButton = {
+        let button = UIButton()
 
+        button.setTitle("Вот это технологии!", for: .normal)
+        button.setTitleColor(.ypWhite, for: .normal)
+        button.backgroundColor = .ypBlack
+        button.layer.cornerRadius = 16
+        button.translatesAutoresizingMaskIntoConstraints = false
+
+        button.addTarget(
+            self,
+            action: #selector(startButtonTapped),
+            for: .touchUpInside
+        )
+
+        return button
+    }()
     // регистрация страниц
-    lazy var pages: [UIViewController] = [
-        OnboardingScreens(imageName: "OnbordingBlueScreen",
+    private lazy var pages: [UIViewController] = [
+        OnboardingPageViewController(imageName: "OnboardingBlueScreen",
                          text: "Отслеживайте только то, что хотите"),
-        OnboardingScreens(imageName: "OnbordingRedScreen",
+        OnboardingPageViewController(imageName: "OnboardingRedScreen",
                          text: "Даже если это не литры воды и йога")
     ]
     
     // счетчик страниц
-    lazy var pageControl: UIPageControl = {
+    private lazy var pageControl: UIPageControl = {
         let pageControl = UIPageControl()
         pageControl.numberOfPages = pages.count
         pageControl.currentPage = 0
@@ -25,13 +41,17 @@ final class TrackerPageViewController: UIPageViewController, UIPageViewControlle
         return pageControl
     }()
     
-    // MARK: - viewDidLoad
+    // MARK: - Lifecycle (viewDidLoad)
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        setstartButtun()
-        
-        //устанавливаем TrackerPageViewController собственным DataSource
+        setupStartButton()
+        setupPageViewController()
+    }
+    
+    // MARK: - Private Methods
+    //устанавливаем TrackerPageViewController собственным DataSource
+    private func setupPageViewController(){
         dataSource = self
         delegate = self
         
@@ -42,42 +62,39 @@ final class TrackerPageViewController: UIPageViewController, UIPageViewControlle
         view.addSubview(pageControl)
         
         NSLayoutConstraint.activate([
-            pageControl.bottomAnchor.constraint(equalTo: startButtun.topAnchor, constant: -24),
+            pageControl.bottomAnchor.constraint(equalTo: startButton.topAnchor, constant: -24),
             pageControl.centerXAnchor.constraint(equalTo: view.centerXAnchor)
         ])
         }
     }
     
-    // MARK: - startButtun
-    private func setstartButtun(){
-        startButtun.setTitle("Вот это технологии!", for: .normal)
-        startButtun.setTitleColor(.ypWhite, for: .normal)
-        startButtun.backgroundColor = .ypBlack
-        startButtun.layer.cornerRadius = 16
-        
-        startButtun.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(startButtun)
+    // MARK: - Actions (startButtun)
+    private func setupStartButton(){
+        startButton.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(startButton)
         
         NSLayoutConstraint.activate([
-            startButtun.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            startButtun.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-            startButtun.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -50),
-            startButtun.heightAnchor.constraint(equalToConstant: 60)
+            startButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            startButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            startButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -50),
+            startButton.heightAnchor.constraint(equalToConstant: 60)
         ])
-        startButtun.addTarget(self, action: #selector(startButtunTapped(_:)), for: .touchUpInside)
     }
 
-    @objc private func startButtunTapped(_ sender: UIButton) {
+    @objc private func startButtonTapped(_ sender: UIButton) {
         guard let window = view.window else { return }
 
         window.rootViewController = TabBarController(
-            trackerStore: DataBaseStore.shared.trackerStore,
-            trackerCategoryStore: DataBaseStore.shared.trackerCategoryStore,
-            trackerRecordStore: DataBaseStore.shared.trackerRecordStore
+            trackerStore: DatabaseStore.shared.trackerStore,
+            trackerCategoryStore: DatabaseStore.shared.trackerCategoryStore,
+            trackerRecordStore: DatabaseStore.shared.trackerRecordStore
         )
     }
-    
-    // MARK: - UIPageViewControllerDataSource
+}
+
+
+// MARK: - UIPageViewControllerDataSource
+extension OnboardingViewController: UIPageViewControllerDataSource {
     func pageViewController(_ pageViewController: UIPageViewController,
                             viewControllerBefore viewController: UIViewController) -> UIViewController? {
         //возвращаем предыдущий (относительно переданного viewController) дочерний контроллер
@@ -108,8 +125,11 @@ final class TrackerPageViewController: UIPageViewController, UIPageViewControlle
         }
         return pages[nextIndex]
     }
-    
-    // MARK: - UIPageViewControllerDelegate
+}
+
+
+// MARK: - UIPageViewControllerDelegate
+extension OnboardingViewController: UIPageViewControllerDelegate {
     // смена индикатора страницы
     func pageViewController(_ pageViewController: UIPageViewController, didFinishAnimating finished: Bool, previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
             
@@ -119,4 +139,3 @@ final class TrackerPageViewController: UIPageViewController, UIPageViewControlle
         }
     }
 }
-
