@@ -1,0 +1,141 @@
+import UIKit
+
+final class OnboardingViewController: UIPageViewController{
+    
+    // MARK: - Private Properties
+    private lazy var startButton: UIButton = {
+        let button = UIButton()
+
+        button.setTitle("Вот это технологии!", for: .normal)
+        button.setTitleColor(.ypWhite, for: .normal)
+        button.backgroundColor = .ypBlack
+        button.layer.cornerRadius = 16
+        button.translatesAutoresizingMaskIntoConstraints = false
+
+        button.addTarget(
+            self,
+            action: #selector(startButtonTapped),
+            for: .touchUpInside
+        )
+
+        return button
+    }()
+    // регистрация страниц
+    private lazy var pages: [UIViewController] = [
+        OnboardingPageViewController(imageName: "OnboardingBlueScreen",
+                         text: "Отслеживайте только то, что хотите"),
+        OnboardingPageViewController(imageName: "OnboardingRedScreen",
+                         text: "Даже если это не литры воды и йога")
+    ]
+    
+    // счетчик страниц
+    private lazy var pageControl: UIPageControl = {
+        let pageControl = UIPageControl()
+        pageControl.numberOfPages = pages.count
+        pageControl.currentPage = 0
+            
+        pageControl.currentPageIndicatorTintColor = .ypBlack
+        pageControl.pageIndicatorTintColor = .ypGray
+            
+        pageControl.translatesAutoresizingMaskIntoConstraints = false
+        return pageControl
+    }()
+    
+    // MARK: - Lifecycle (viewDidLoad)
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        setupStartButton()
+        setupPageViewController()
+    }
+    
+    // MARK: - Private Methods
+    //устанавливаем TrackerPageViewController собственным DataSource
+    private func setupPageViewController(){
+        dataSource = self
+        delegate = self
+        
+        if let first = pages.first {
+            setViewControllers([first], direction: .forward, animated: true, completion: nil)
+            
+        // границы pageControl
+        view.addSubview(pageControl)
+        
+        NSLayoutConstraint.activate([
+            pageControl.bottomAnchor.constraint(equalTo: startButton.topAnchor, constant: -24),
+            pageControl.centerXAnchor.constraint(equalTo: view.centerXAnchor)
+        ])
+        }
+    }
+    
+    // MARK: - Actions (startButtun)
+    private func setupStartButton(){
+        startButton.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(startButton)
+        
+        NSLayoutConstraint.activate([
+            startButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            startButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            startButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -50),
+            startButton.heightAnchor.constraint(equalToConstant: 60)
+        ])
+    }
+
+    @objc private func startButtonTapped(_ sender: UIButton) {
+        guard let window = view.window else { return }
+
+        window.rootViewController = TabBarController(
+            trackerStore: DatabaseStore.shared.trackerStore,
+            trackerCategoryStore: DatabaseStore.shared.trackerCategoryStore,
+            trackerRecordStore: DatabaseStore.shared.trackerRecordStore
+        )
+    }
+}
+
+
+// MARK: - UIPageViewControllerDataSource
+extension OnboardingViewController: UIPageViewControllerDataSource {
+    func pageViewController(_ pageViewController: UIPageViewController,
+                            viewControllerBefore viewController: UIViewController) -> UIViewController? {
+        //возвращаем предыдущий (относительно переданного viewController) дочерний контроллер
+        guard let viewControllerIndex = pages.firstIndex(of: viewController) else {
+            return nil
+        }
+        
+        let previousIndex = viewControllerIndex - 1
+        
+        guard previousIndex >= 0 else {
+            return nil
+        }
+        
+        return pages[previousIndex]
+    }
+    
+    func pageViewController(_ pageViewController: UIPageViewController,
+                            viewControllerAfter viewController: UIViewController) -> UIViewController? {
+        //возвращаем следующий (относительно переданного viewController) дочерний контроллер
+        guard let viewControllerIndex = pages.firstIndex(of: viewController) else {
+            return nil
+        }
+        
+        let nextIndex = viewControllerIndex + 1
+        
+        guard nextIndex < pages.count else {
+            return nil
+        }
+        return pages[nextIndex]
+    }
+}
+
+
+// MARK: - UIPageViewControllerDelegate
+extension OnboardingViewController: UIPageViewControllerDelegate {
+    // смена индикатора страницы
+    func pageViewController(_ pageViewController: UIPageViewController, didFinishAnimating finished: Bool, previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
+            
+        if let currentViewController = pageViewController.viewControllers?.first,
+           let currentIndex = pages.firstIndex(of: currentViewController) {
+            pageControl.currentPage = currentIndex
+        }
+    }
+}

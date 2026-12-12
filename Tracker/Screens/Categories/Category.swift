@@ -1,23 +1,18 @@
 import UIKit
-import Logging
 
 final class CategoryViewController: UIViewController{
     var onCategorySelected: ((String) -> Void)?
+    private let viewModel: CategoryViewModel    // подключаем подель
     
     let textLabel = UILabel()
     let addCategoryButton = UIButton()
     var star = UIImageView()
     var centerText = UILabel()
-    
     let tableView = UITableView()
-    var categories: [String] = []
-
-    // MARK: - Store
-    private let trackerCategoryStore: TrackerCategoryStore
 
     // MARK: - Init
-    init(trackerCategoryStore: TrackerCategoryStore) {
-        self.trackerCategoryStore = trackerCategoryStore
+    init(trackerCategoryStore: TrackerCategoryStore, selectedCategory: String? = nil) {
+        self.viewModel = CategoryViewModel(trackerCategoryStore: trackerCategoryStore, selectedCategory: selectedCategory)
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -67,15 +62,10 @@ final class CategoryViewController: UIViewController{
             sheet.prefersGrabberVisible = false
         }
         
-        // получаем название новой категории
+        //MARK: - получаем название новой категории
         newCategory.onCategoryAdded = { [weak self] name in
-            guard let self = self else { return }
-            do {
-                try self.trackerCategoryStore.addCategory(title: name)
-            } catch {
-                logger.error("Не удалось сохранить категорию:", metadata: ["error": "\(error)"])
-            }
-        }
+            self?.viewModel.addCategory(title: name)
+        }   // получаем из стора
         
         present(newCategory, animated: true)
     }
@@ -112,7 +102,7 @@ final class CategoryViewController: UIViewController{
     func setTableView() {
             tableView.backgroundColor = .clear
             tableView.rowHeight = 75
-            tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+            tableView.register(CategoryCell.self, forCellReuseIdentifier: CategoryCell.reuseIdentifier)   // своя ячейка
             tableView.dataSource = self
             tableView.delegate = self
             
@@ -126,20 +116,12 @@ final class CategoryViewController: UIViewController{
                 tableView.bottomAnchor.constraint(equalTo: addCategoryButton.topAnchor, constant: -16)
             ])
         }
-    
-    
-    // MARK: - заполняем категории из бд
-    private func reloadFromStore() {
-        categories = trackerCategoryStore.titles
-        tableView.reloadData()  // обновляем таблицу
-        updatePlaceholder()
-    }
 
-    // фоновая звезда
+    //MARK: - обработка фона
     func updatePlaceholder() {
-            let isEmpty = categories.isEmpty
-            star.isHidden = !isEmpty
-            centerText.isHidden = !isEmpty
+        let isEmpty = viewModel.isEmpty
+        star.isHidden = !isEmpty
+        centerText.isHidden = !isEmpty
     }
     
     override func viewDidLoad() {
@@ -151,38 +133,47 @@ final class CategoryViewController: UIViewController{
         setStar()
         setSenterText()
         setTableView()
-
-        trackerCategoryStore.delegate = self    // подписка на изменения
-        reloadFromStore()   // сразу грузим категории из бд
+        
+        bindViewModel()   // подписываемся на ViewModel
+        updatePlaceholder()   // первый показ: категории уже загружены в init ViewModel
+    }
+    
+    //MARK: - байндинги
+    private func bindViewModel() {
+        // список изменился - перерисовываем таблицу и фон
+        viewModel.onCategoriesChanged = { [weak self] in
+            self?.tableView.reloadData()
+            self?.updatePlaceholder()
+        }
+        
+        // выбрали категорию - отдаем название наружу и закрываем экран
+        viewModel.onCategorySelected = { [weak self] title in
+            self?.onCategorySelected?(title)
+            self?.dismiss(animated: true)
+        }
     }
 }
 
+// MARK: - UITableViewDataSource
 extension CategoryViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return categories.count
+        return viewModel.numberOfRows()
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
-        cell.textLabel?.text = categories[indexPath.row]
-        cell.backgroundColor = .ypDayBackground
-        cell.layer.cornerRadius = 16
+        guard let cell = tableView.dequeueReusableCell(
+            withIdentifier: CategoryCell.reuseIdentifier, for: indexPath
+        ) as? CategoryCell else {
+            return UITableViewCell()
+        }
+        cell.configure(with: viewModel.cellModel(at: indexPath.row))   // данные для ячейки берем из ViewModel
         return cell
     }
 }
 
+// MARK: - UITableViewDelegate
 extension CategoryViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        onCategorySelected?(categories[indexPath.row])
-        dismiss(animated: true)
-    }
-}
-
-// MARK: - TrackerCategoryStoreDelegate
-// передаем стор при открытии
-extension CategoryViewController: TrackerCategoryStoreDelegate {
-    func trackerCategoryStoreDidUpdate() {
-        reloadFromStore()
+        viewModel.selectCategory(at: indexPath.row)   // выбор обрабатывает ViewModel
     }
 }

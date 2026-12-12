@@ -1,9 +1,9 @@
 import CoreData
 
-final class DataBaseStore {
+final class DatabaseStore {
 
     // MARK: - Singleton
-    static let shared = DataBaseStore()
+    static let shared = DatabaseStore()
 
     private init() {}
 

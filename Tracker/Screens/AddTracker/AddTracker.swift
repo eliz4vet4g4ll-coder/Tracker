@@ -297,15 +297,35 @@ extension AddTrackerController: UICollectionViewDelegateFlowLayout {
         case 1:
             openOption(at: indexPath.row)
         case 2:
+            let previousIndex = selectedEmojiIndex
             selectedEmojiIndex = indexPath.item
-            collectionView.reloadSections(IndexSet(integer: 2))
+            refreshSelection(in: collectionView, at: indexPath, previousIndex: previousIndex)
             updateCreateButtonState()
         case 3:
+            let previousIndex = selectedColorIndex
             selectedColorIndex = indexPath.item
-            collectionView.reloadSections(IndexSet(integer: 3))
+            refreshSelection(in: collectionView, at: indexPath, previousIndex: previousIndex)
             updateCreateButtonState()
         default:
             break
+        }
+    }
+
+    // обновляет только две ячейки: ту, с которой сняли выделение, и новую выбранную
+    private func refreshSelection(
+        in collectionView: UICollectionView,
+        at indexPath: IndexPath,
+        previousIndex: Int?
+    ) {
+        guard previousIndex != indexPath.item else { return }
+
+        var changedItems = [indexPath]
+        if let previousIndex {
+            changedItems.append(IndexPath(item: previousIndex, section: indexPath.section))
+        }
+
+        UIView.performWithoutAnimation {
+            collectionView.reconfigureItems(at: changedItems)
         }
     }
 
@@ -314,7 +334,7 @@ extension AddTrackerController: UICollectionViewDelegateFlowLayout {
         switch row {
         case 0:
             // передаём стор при открытии экрана
-            let vc = CategoryViewController(trackerCategoryStore: trackerCategoryStore)
+            let vc = CategoryViewController(trackerCategoryStore: trackerCategoryStore, selectedCategory: selectedCategory) // галочка при повторном открытии 
             vc.onCategorySelected = { [weak self] name in
                 self?.selectedCategory = name
                 self?.collectionView.reloadData()
