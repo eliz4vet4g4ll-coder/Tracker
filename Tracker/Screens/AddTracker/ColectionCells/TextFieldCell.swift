@@ -47,7 +47,7 @@ final class TextFieldCell: UICollectionViewCell {
     }
 
     private func configureAppearance() {
-        contentView.backgroundColor = .ypDayBackground
+        contentView.backgroundColor = .ypBackground
         contentView.layer.cornerRadius = 16
         contentView.layer.masksToBounds = true
     }

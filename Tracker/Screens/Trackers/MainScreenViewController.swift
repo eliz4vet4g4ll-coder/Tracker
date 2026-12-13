@@ -1,8 +1,6 @@
 // UI главного экрана
 
 import UIKit
-import Foundation
-
 
 final class MainScreenViewController: UIViewController{
     let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
@@ -45,7 +43,8 @@ final class MainScreenViewController: UIViewController{
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        setBackColor()
+        view.backgroundColor = .ypWhite
+        
         setStar()
         setTreckerLabel()
         setPlusButton()
@@ -61,12 +60,6 @@ final class MainScreenViewController: UIViewController{
     }
     
     // MARK: функции элементов
-    
-    func setBackColor() {
-        if traitCollection.userInterfaceStyle == .dark{
-            view.backgroundColor = .ypBlack
-        } else {view.backgroundColor = .ypWhite}
-    }
     
     private func setStar(){
         backgroundStar = {
@@ -108,7 +101,10 @@ final class MainScreenViewController: UIViewController{
     }
     
     private func setPlusButton(){
-        plusButton.setImage(UIImage(named: "PlusBtn"), for: .normal)
+        let plusImage = UIImage(named: "PlusBtn")?.withRenderingMode(.alwaysTemplate)
+        plusButton.setImage(plusImage, for: .normal)
+        plusButton.tintColor = .ypBlack   // днём тёмный, ночью белый
+
         plusButton.translatesAutoresizingMaskIntoConstraints = false
         self.view.addSubview(plusButton)
         
@@ -138,6 +134,7 @@ final class MainScreenViewController: UIViewController{
         searchField.placeholder = NSLocalizedString("trackers.search.placeholder", comment: "Placeholder of the search bar on the Trackers screen")
         searchField.searchTextField.backgroundColor = .ypLightGray
         searchField.searchTextField.layer.cornerRadius = 30
+        // searchField.tintColor = .ypWhite
         
         
         searchField.translatesAutoresizingMaskIntoConstraints = false
@@ -155,6 +152,7 @@ final class MainScreenViewController: UIViewController{
         picker.date = Date()
         picker.preferredDatePickerStyle = .compact
         picker.backgroundColor = .ypLightGray
+        // picker.tintColor = .ypWhite
         
         picker.clipsToBounds = true
         picker.layer.cornerRadius = 16

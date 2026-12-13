@@ -38,7 +38,7 @@ final class TrackerCell: UICollectionViewCell {
     
     func setPlusButton(){
         plusButton.setTitle("+", for: .normal)
-        plusButton.setTitleColor(.white, for: .normal)
+        plusButton.setTitleColor(.ypWhite, for: .normal)
         plusButton.backgroundColor = cardView.backgroundColor
         plusButton.layer.cornerRadius = 17
         
@@ -55,7 +55,7 @@ final class TrackerCell: UICollectionViewCell {
             plusButton.backgroundColor = baseColor.withAlphaComponent(0.3)
             plusButton.setTitle(nil, for: .normal)
             plusButton.setImage(UIImage(systemName: "checkmark"), for: .normal)
-            plusButton.tintColor = .white
+            plusButton.tintColor = .ypWhite
         } else {
             // обычная кнопка с плюсом
             plusButton.backgroundColor = baseColor

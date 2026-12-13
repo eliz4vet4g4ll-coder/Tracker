@@ -53,3 +53,7 @@
 "weekday.friday.short" = "Пт";
 "weekday.saturday.short" = "Сб";
 "weekday.sunday.short" = "Вс";
+
+
+"statistics.emptyState.title" = "Анализировать пока нечего";
+"statistics.title" = "Стастистика";

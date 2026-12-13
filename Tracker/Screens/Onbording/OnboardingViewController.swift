@@ -45,6 +45,8 @@ final class OnboardingViewController: UIPageViewController{
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        overrideUserInterfaceStyle = .light   // экран всегда в светлой теме
+        
         setupStartButton()
         setupPageViewController()
     }

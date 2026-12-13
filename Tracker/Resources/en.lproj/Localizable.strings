@@ -53,3 +53,7 @@
 "weekday.friday.short" = "Fri";
 "weekday.saturday.short" = "Sat";
 "weekday.sunday.short" = "Sun";
+
+
+"statistics.emptyState.title" = "There’s nothing to analyze yet";
+"statistics.title" = "Statistics";

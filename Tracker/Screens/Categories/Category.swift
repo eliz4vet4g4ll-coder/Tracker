@@ -126,8 +126,7 @@ final class CategoryViewController: UIViewController{
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
-        
+        view.backgroundColor = .ypWhite
         setTextLAbel()
         setAddCategoryButton()
         setStar()

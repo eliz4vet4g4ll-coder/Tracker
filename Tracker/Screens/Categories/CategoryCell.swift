@@ -11,7 +11,7 @@ final class CategoryCell: UITableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
 
-        backgroundColor = .ypDayBackground
+        backgroundColor = .ypBackground
         selectionStyle = .none  // не подсвечивается при нажатии
 
         setCheckmark()

@@ -16,7 +16,7 @@ final class ScheduleViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .ypWhite
         
         setupTitle()
         setupDoneButton()
@@ -37,8 +37,8 @@ final class ScheduleViewController: UIViewController {
     
     private func setupDoneButton() {
         doneButton.setTitle(NSLocalizedString("button.done", comment: "Title of the Done button"), for: .normal)
-        doneButton.setTitleColor(.white, for: .normal)
-        doneButton.backgroundColor = .black
+        doneButton.setTitleColor(.ypWhite, for: .normal)
+        doneButton.backgroundColor = .ypBlack
         doneButton.layer.cornerRadius = 16
         doneButton.addTarget(self, action: #selector(doneTapped), for: .touchUpInside)
         doneButton.translatesAutoresizingMaskIntoConstraints = false

@@ -12,7 +12,7 @@ final class ScheduleCell: UITableViewCell {
         selectionStyle = .none
         
         // фон и скругления у самой ячейки, а не у contentView
-        backgroundColor = .ypDayBackground
+        backgroundColor = .ypBackground
         layer.masksToBounds = true
         layer.cornerRadius = 16
         
