@@ -1,0 +1,55 @@
+/* Onboarding */
+"onboarding.button" = "Now that's technology!";
+"onboarding.page1.text" = "Track only what you want";
+"onboarding.page2.text" = "Even if it's not liters of water and yoga";
+
+/* Tab bar */
+"tabBar.trackers" = "Trackers";
+"tabBar.statistics" = "Statistics";
+
+/* Trackers screen */
+"trackers.title" = "Trackers";
+"trackers.emptyState.title" = "What would you like to track?";
+"trackers.search.placeholder" = "Search";
+
+/* New habit screen */
+"newHabit.title" = "New habit";
+"newHabit.name.placeholder" = "Enter tracker name";
+"newHabit.option.category" = "Category";
+"newHabit.option.schedule" = "Schedule";
+"newHabit.section.emoji" = "Emoji";
+"newHabit.section.color" = "Color";
+
+/* Schedule screen */
+"schedule.title" = "Schedule";
+"schedule.everyDay" = "Every day";
+
+/* Category screen */
+"category.title" = "Category";
+"category.addButton" = "Add category";
+"category.emptyState.title" = "Habits and events can be\ngrouped by meaning";
+
+/* New category screen */
+"newCategory.title" = "New category";
+"newCategory.name.placeholder" = "Enter category name";
+
+/* Common buttons */
+"button.cancel" = "Cancel";
+"button.create" = "Create";
+"button.done" = "Done";
+
+/* Weekdays */
+"weekday.monday" = "Monday";
+"weekday.tuesday" = "Tuesday";
+"weekday.wednesday" = "Wednesday";
+"weekday.thursday" = "Thursday";
+"weekday.friday" = "Friday";
+"weekday.saturday" = "Saturday";
+"weekday.sunday" = "Sunday";
+"weekday.monday.short" = "Mon";
+"weekday.tuesday.short" = "Tue";
+"weekday.wednesday.short" = "Wed";
+"weekday.thursday.short" = "Thu";
+"weekday.friday.short" = "Fri";
+"weekday.saturday.short" = "Sat";
+"weekday.sunday.short" = "Sun";

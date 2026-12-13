@@ -6,7 +6,7 @@ final class OnboardingViewController: UIPageViewController{
     private lazy var startButton: UIButton = {
         let button = UIButton()
 
-        button.setTitle("Вот это технологии!", for: .normal)
+        button.setTitle(NSLocalizedString("onboarding.button", comment: "Title of the button that finishes onboarding"), for: .normal)
         button.setTitleColor(.ypWhite, for: .normal)
         button.backgroundColor = .ypBlack
         button.layer.cornerRadius = 16
@@ -23,9 +23,9 @@ final class OnboardingViewController: UIPageViewController{
     // регистрация страниц
     private lazy var pages: [UIViewController] = [
         OnboardingPageViewController(imageName: "OnboardingBlueScreen",
-                         text: "Отслеживайте только то, что хотите"),
+                         text: NSLocalizedString("onboarding.page1.text", comment: "Text on the first onboarding page")),
         OnboardingPageViewController(imageName: "OnboardingRedScreen",
-                         text: "Даже если это не литры воды и йога")
+                         text: NSLocalizedString("onboarding.page2.text", comment: "Text on the second onboarding page"))
     ]
     
     // счетчик страниц

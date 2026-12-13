@@ -84,7 +84,7 @@ final class MainScreenViewController: UIViewController{
     }
     
     private func setStarText(){
-        textLabel.text = "Что будем отслеживать?"
+        textLabel.text = NSLocalizedString("trackers.emptyState.title", comment: "Empty state text on the Trackers screen when there are no trackers")
         textLabel.textColor = .ypBlack
         textLabel.font = .systemFont(ofSize: 12, weight: .medium)
         
@@ -96,7 +96,7 @@ final class MainScreenViewController: UIViewController{
     }
     
     private func setTreckerLabel(){
-        treckerLabel.text = "Трекеры"
+        treckerLabel.text = NSLocalizedString("trackers.title", comment: "Large title of the Trackers screen")
         treckerLabel.textColor = .ypBlack
         treckerLabel.font = .systemFont(ofSize: 34, weight: .bold)
         
@@ -135,7 +135,7 @@ final class MainScreenViewController: UIViewController{
     func setSearchField(){
         let searchField = UISearchBar()
         searchField.searchBarStyle = .minimal
-        searchField.placeholder = "Поиск"
+        searchField.placeholder = NSLocalizedString("trackers.search.placeholder", comment: "Placeholder of the search bar on the Trackers screen")
         searchField.searchTextField.backgroundColor = .ypLightGray
         searchField.searchTextField.layer.cornerRadius = 30
         

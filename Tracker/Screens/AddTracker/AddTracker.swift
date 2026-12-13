@@ -37,7 +37,7 @@ final class AddTrackerController: UIViewController {
 
     private var scheduleText: String? {
         if selectedDays.isEmpty { return nil }
-        if selectedDays.count == Weekday.allCases.count { return "Каждый день" }
+        if selectedDays.count == Weekday.allCases.count { return NSLocalizedString("schedule.everyDay", comment: "Schedule subtitle when all weekdays are selected") }
         return Weekday.allCases
             .filter { selectedDays.contains($0) }
             .map { $0.shortTitle }
@@ -51,7 +51,10 @@ final class AddTrackerController: UIViewController {
     private let collectionView = UICollectionView(frame: .zero,
                                                   collectionViewLayout: UICollectionViewFlowLayout())
 
-    private let options = ["Категория", "Расписание"]
+    private let options = [
+        NSLocalizedString("newHabit.option.category", comment: "Title of the Category option on the New habit screen"),
+        NSLocalizedString("newHabit.option.schedule", comment: "Title of the Schedule option on the New habit screen")
+    ]
     private var trackerName = ""
 
     override func viewDidLoad() {
@@ -66,7 +69,7 @@ final class AddTrackerController: UIViewController {
     // MARK: - Настройка элементов
 
     private func setupTitle() {
-        titleLabel.text = "Новая привычка"
+        titleLabel.text = NSLocalizedString("newHabit.title", comment: "Title of the New habit screen")
         titleLabel.font = .systemFont(ofSize: 16, weight: .medium)
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(titleLabel)
@@ -78,14 +81,14 @@ final class AddTrackerController: UIViewController {
     }
 
     private func setupButtons() {
-        cancelButton.setTitle("Отменить", for: .normal)
+        cancelButton.setTitle(NSLocalizedString("button.cancel", comment: "Title of the Cancel button"), for: .normal)
         cancelButton.setTitleColor(.ypRed, for: .normal)
         cancelButton.layer.borderWidth = 1
         cancelButton.layer.borderColor = UIColor.ypRed.cgColor
         cancelButton.layer.cornerRadius = 16
         cancelButton.addTarget(self, action: #selector(cancelTapped), for: .touchUpInside)
 
-        createButton.setTitle("Создать", for: .normal)
+        createButton.setTitle(NSLocalizedString("button.create", comment: "Title of the Create button on the New habit screen"), for: .normal)
         createButton.setTitleColor(.ypWhite, for: .normal)
         createButton.backgroundColor = .ypGray
         createButton.layer.cornerRadius = 16
@@ -239,7 +242,9 @@ extension AddTrackerController: UICollectionViewDataSource {
                 for: indexPath) as? TrackerFormHeaderView else {
             return UICollectionReusableView()
         }
-        header.configure(title: indexPath.section == 2 ? "Emoji" : "Цвет")
+        header.configure(title: indexPath.section == 2
+            ? NSLocalizedString("newHabit.section.emoji", comment: "Header of the emoji section on the New habit screen")
+            : NSLocalizedString("newHabit.section.color", comment: "Header of the color section on the New habit screen"))
         return header
     }
 }

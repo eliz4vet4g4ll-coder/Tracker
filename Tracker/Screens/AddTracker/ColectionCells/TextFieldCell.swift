@@ -15,7 +15,7 @@ final class TextFieldCell: UICollectionViewCell {
 
     private lazy var textField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Введите название трекера"
+        textField.placeholder = NSLocalizedString("newHabit.name.placeholder", comment: "Placeholder of the tracker name text field")
         textField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
         return textField
     }()

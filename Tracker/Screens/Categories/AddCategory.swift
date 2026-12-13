@@ -17,7 +17,7 @@ final class AddCategoryViewController: UIViewController, UITextFieldDelegate {
     }
     
     private func setTitle() {
-        titleLabel.text = "Новая категория"
+        titleLabel.text = NSLocalizedString("newCategory.title", comment: "Title of the New category screen")
         titleLabel.font = .systemFont(ofSize: 16, weight: .medium)
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(titleLabel)
@@ -29,7 +29,7 @@ final class AddCategoryViewController: UIViewController, UITextFieldDelegate {
     }
     
     private func setText() {
-        textField.placeholder = "Введите название категории"
+        textField.placeholder = NSLocalizedString("newCategory.name.placeholder", comment: "Placeholder of the category name text field")
         textField.backgroundColor = UIColor.systemGray6
         textField.layer.cornerRadius = 16
         textField.layer.masksToBounds = true
@@ -52,7 +52,7 @@ final class AddCategoryViewController: UIViewController, UITextFieldDelegate {
     }
     
     private func setDoneButton() {
-        doneButton.setTitle("Готово", for: .normal)
+        doneButton.setTitle(NSLocalizedString("button.done", comment: "Title of the Done button"), for: .normal)
         doneButton.setTitleColor(.ypWhite, for: .normal)
         doneButton.backgroundColor = .ypGray
         doneButton.layer.cornerRadius = 16

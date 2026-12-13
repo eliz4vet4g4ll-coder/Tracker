@@ -23,7 +23,7 @@ final class CategoryViewController: UIViewController{
     
     // MARK: - Layouts
     func setTextLAbel(){
-        textLabel.text = "Категория"
+        textLabel.text = NSLocalizedString("category.title", comment: "Title of the Category screen")
         textLabel.font = .systemFont(ofSize: 16, weight: .medium)
         textLabel.textColor = .label
         textLabel.numberOfLines = 0
@@ -36,7 +36,7 @@ final class CategoryViewController: UIViewController{
     }
     
     func setAddCategoryButton(){
-        addCategoryButton.setTitle("Добавить категорию", for: .normal)
+        addCategoryButton.setTitle(NSLocalizedString("category.addButton", comment: "Title of the Add category button"), for: .normal)
         addCategoryButton.setTitleColor(.ypWhite, for: .normal)
         addCategoryButton.backgroundColor = .ypBlack
         addCategoryButton.layer.cornerRadius = 16
@@ -87,7 +87,7 @@ final class CategoryViewController: UIViewController{
     
     func setSenterText(){
         centerText.numberOfLines = 0
-        centerText.text = "Привычки и события можно\nобъединить по смыслу"
+        centerText.text = NSLocalizedString("category.emptyState.title", comment: "Empty state text on the Category screen when there are no categories")
         centerText.textColor = .ypBlack
         centerText.font = .systemFont(ofSize: 12, weight: .medium)
         centerText.textAlignment = .center

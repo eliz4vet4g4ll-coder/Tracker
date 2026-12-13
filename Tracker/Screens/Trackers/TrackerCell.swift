@@ -5,7 +5,11 @@ final class TrackerCell: UICollectionViewCell {
     
     var daylyCouner = 0 {
         didSet {
-            daysLabel.text = daysText(daylyCouner)
+            let daysString = String.localizedStringWithFormat(
+                NSLocalizedString("numberOfDays", comment: "Number of checked days"),
+                daylyCouner
+            )
+            daysLabel.text = daysString
         }
     }
     
@@ -60,19 +64,6 @@ final class TrackerCell: UICollectionViewCell {
         }
     }
     
-    // MARK: Настройка отображения кол-ва дней
-    
-    private func daysText(_ n: Int) -> String {
-        let lastTwo = n % 100
-        let last = n % 10
-        if lastTwo >= 11 && lastTwo <= 14 { return "\(n) дней" }
-        switch last {
-        case 1: return "\(n) день"
-        case 2...4: return "\(n) дня"
-        default: return "\(n) дней"
-        }
-    }
-    
     // MARK: показ на экране
     
     override init(frame: CGRect) {
@@ -93,7 +84,6 @@ final class TrackerCell: UICollectionViewCell {
         cardView.addSubview(emojiLabel)
         
         // счетчик дней
-        daysLabel.text = String(daylyCouner) + " дней"
         daysLabel.font = .systemFont(ofSize: 12, weight: .medium)
         
         setPlusButton()
