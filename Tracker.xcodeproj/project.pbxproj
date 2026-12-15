@@ -10,6 +10,7 @@
 		A088176C30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = A088176A30C09BCC006C9B90 /* TrackerDataBase.xcdatamodeld */; };
 		A0C68D6430CC6DAA002FDF26 /* InMemoryLogging in Frameworks */ = {isa = PBXBuildFile; productRef = A0C68D6330CC6DAA002FDF26 /* InMemoryLogging */; };
 		A0C68D6630CC6DAA002FDF26 /* Logging in Frameworks */ = {isa = PBXBuildFile; productRef = A0C68D6530CC6DAA002FDF26 /* Logging */; };
+		A0C68D8630D0AF60002FDF26 /* AppMetricaCore in Frameworks */ = {isa = PBXBuildFile; productRef = A0C68D8530D0AF60002FDF26 /* AppMetricaCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -72,6 +73,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0C68D8630D0AF60002FDF26 /* AppMetricaCore in Frameworks */,
 				A0C68D6630CC6DAA002FDF26 /* Logging in Frameworks */,
 				A0C68D6430CC6DAA002FDF26 /* InMemoryLogging in Frameworks */,
 			);
@@ -137,6 +139,7 @@
 			packageProductDependencies = (
 				A0C68D6330CC6DAA002FDF26 /* InMemoryLogging */,
 				A0C68D6530CC6DAA002FDF26 /* Logging */,
+				A0C68D8530D0AF60002FDF26 /* AppMetricaCore */,
 			);
 			productName = Tracker;
 			productReference = A09B8012309F3BC70091A7CD /* Tracker.app */;
@@ -223,6 +226,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				A0C68D6230CC6DAA002FDF26 /* XCRemoteSwiftPackageReference "swift-log" */,
+				A0C68D8430D0AF60002FDF26 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A09B8013309F3BC70091A7CD /* Products */;
@@ -618,6 +622,14 @@
 				minimumVersion = 1.18.0;
 			};
 		};
+		A0C68D8430D0AF60002FDF26 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/appmetrica/appmetrica-sdk-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.1.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -630,6 +642,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A0C68D6230CC6DAA002FDF26 /* XCRemoteSwiftPackageReference "swift-log" */;
 			productName = Logging;
+		};
+		A0C68D8530D0AF60002FDF26 /* AppMetricaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0C68D8430D0AF60002FDF26 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 

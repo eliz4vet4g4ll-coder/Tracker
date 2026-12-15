@@ -11,6 +11,7 @@
 "trackers.title" = "Трекеры";
 "trackers.emptyState.title" = "Что будем отслеживать?";
 "trackers.search.placeholder" = "Поиск";
+"trackers.search.emptyState.title" = "Ничего не найдено";
 
 /* New habit screen */
 "newHabit.title" = "Новая привычка";

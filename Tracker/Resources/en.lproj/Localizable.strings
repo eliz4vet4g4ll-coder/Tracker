@@ -11,6 +11,7 @@
 "trackers.title" = "Trackers";
 "trackers.emptyState.title" = "What would you like to track?";
 "trackers.search.placeholder" = "Search";
+"trackers.search.emptyState.title" = "Nothing found";
 
 /* New habit screen */
 "newHabit.title" = "New habit";
@@ -57,3 +58,5 @@
 
 "statistics.emptyState.title" = "There’s nothing to analyze yet";
 "statistics.title" = "Statistics";
+
+

@@ -157,7 +157,7 @@ final class AddTrackerController: UIViewController {
             && selectedEmojiIndex != nil
             && selectedColorIndex != nil
         createButton.isEnabled = isFilled
-        createButton.backgroundColor = isFilled ? .black : .ypGray
+        createButton.backgroundColor = isFilled ? .ypBlack : .ypGray
     }
 }
 

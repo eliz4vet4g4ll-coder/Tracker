@@ -5,12 +5,31 @@
 //  Created by elizabeth gall on 07.11.2026.
 //
 import UIKit
+import AppMetricaCore
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        if let apiKey = loadAppMetricaAPIKey(),
+           let configuration = AppMetricaConfiguration(apiKey: apiKey) {
+            AppMetrica.activate(with: configuration)
+        }
+
         return true
+    }
+
+    private func loadAppMetricaAPIKey() -> String? {
+        guard
+            let url = Bundle.main.url(forResource: "APIKey", withExtension: "txt"),
+            let key = try? String(contentsOf: url, encoding: .utf8)
+                .trimmingCharacters(in: .whitespacesAndNewlines),
+            !key.isEmpty
+        else {
+            assertionFailure("Не найден APIKey.txt с ключом AppMetrica")
+            return nil
+        }
+        return key
     }
 
     // MARK: UISceneSession Lifecycle

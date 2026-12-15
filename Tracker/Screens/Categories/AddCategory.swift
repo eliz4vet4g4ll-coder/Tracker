@@ -73,7 +73,7 @@ final class AddCategoryViewController: UIViewController, UITextFieldDelegate {
     @objc private func nameChanged(_ sender: UITextField) {
         let isFilled = !(sender.text ?? "").isEmpty
         doneButton.isEnabled = isFilled
-        doneButton.backgroundColor = isFilled ? .black : .ypGray
+        doneButton.backgroundColor = isFilled ? .ypBlack : .ypGray
     }
     
     @objc private func doneBtnTapped() {

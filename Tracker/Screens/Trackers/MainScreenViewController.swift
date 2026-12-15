@@ -5,7 +5,7 @@ import UIKit
 final class MainScreenViewController: UIViewController{
     let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
     
-    var backgroundStar = UIImageView()
+    var backgroundImage = UIImageView()
     let plusButton = UIButton()
     let treckerLabel = UILabel()
     let textLabel = UILabel()
@@ -13,9 +13,11 @@ final class MainScreenViewController: UIViewController{
     var categories: [TrackerCategory] = [] // все трекеры
     var currentDate = Date()
     var visibleCategories: [TrackerCategory] = []  // категории для выбранной даты
+    var searchingText = ""
     var completedTrackers: [TrackerRecord] = []
     var completedTrackerIds: Set<UUID> = []   // id трекеров, выполненных в currentDate
-
+    
+    
     // MARK: - Stores (работа с базой)
     private let trackerStore: TrackerStore
     private let trackerCategoryStore: TrackerCategoryStore
@@ -57,23 +59,23 @@ final class MainScreenViewController: UIViewController{
         trackerStore.delegate = self    // стор будет сообщать экрану об изменениях
         trackerRecordStore.delegate = self
         reloadFromStore()   // загружаем то, что уже лежит в базе
-    }
+        }
     
     // MARK: функции элементов
     
     private func setStar(){
-        backgroundStar = {
+        backgroundImage = {
             let imageView = UIImageView()
             imageView.image = UIImage(named: "star")
             imageView.translatesAutoresizingMaskIntoConstraints = false
             imageView.contentMode = .scaleAspectFit
             return imageView
         }()
-        view.addSubview(backgroundStar)
+        view.addSubview(backgroundImage)
         
         NSLayoutConstraint.activate([
-                    backgroundStar.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-                    backgroundStar.centerYAnchor.constraint(equalTo: view.centerYAnchor)])
+            backgroundImage.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            backgroundImage.centerYAnchor.constraint(equalTo: view.centerYAnchor)])
     }
     
     private func setStarText(){
@@ -84,7 +86,7 @@ final class MainScreenViewController: UIViewController{
         textLabel.translatesAutoresizingMaskIntoConstraints = false
         self.view.addSubview(textLabel)
         
-        textLabel.topAnchor.constraint(equalTo: backgroundStar.bottomAnchor, constant: 8).isActive = true
+        textLabel.topAnchor.constraint(equalTo: backgroundImage.bottomAnchor, constant: 8).isActive = true
         textLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
     }
     
@@ -129,13 +131,8 @@ final class MainScreenViewController: UIViewController{
     }
     
     func setSearchField(){
-        let searchField = UISearchBar()
-        searchField.searchBarStyle = .minimal
+        let searchField = UISearchTextField()
         searchField.placeholder = NSLocalizedString("trackers.search.placeholder", comment: "Placeholder of the search bar on the Trackers screen")
-        searchField.searchTextField.backgroundColor = .ypLightGray
-        searchField.searchTextField.layer.cornerRadius = 30
-        // searchField.tintColor = .ypWhite
-        
         
         searchField.translatesAutoresizingMaskIntoConstraints = false
         self.view.addSubview(searchField)
@@ -144,6 +141,13 @@ final class MainScreenViewController: UIViewController{
         searchField.leadingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.leadingAnchor, constant: 16).isActive = true
         searchField.trailingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.trailingAnchor, constant: -16).isActive = true
         searchField.heightAnchor.constraint(equalToConstant: 36).isActive = true
+        
+        searchField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
+    }
+    
+    @objc func textDidChange(_ searchField: UISearchTextField) {
+        searchingText = searchField.text ?? ""
+        updateVisibleCategories()
     }
     
     private func setDatePicker(){
@@ -171,7 +175,7 @@ final class MainScreenViewController: UIViewController{
         updateVisibleCategories()
     }
     
-    // MARK: - настройка отображения по датам
+    // MARK: - фильтр отображения
     private func updateVisibleCategories() {
         updateCompletedIds()
         
@@ -179,10 +183,15 @@ final class MainScreenViewController: UIViewController{
         guard let weekday = Weekday(rawValue: index) else { return }
         
         visibleCategories = categories.compactMap { category in
-            let trackers = category.trackers.filter { $0.schedule.contains(weekday) }
+            let trackers = category.trackers.filter { tracker in
+                let isForThisDay = tracker.schedule.contains(weekday)   // фильтруем по дате
+                let matchesSearch = searchingText.isEmpty   // фильтруем по поиску
+                || tracker.name.lowercased().contains(searchingText.lowercased())
+                return isForThisDay && matchesSearch
+            }
             return trackers.isEmpty ? nil : TrackerCategory(title: category.title, trackers: trackers)
         }
-        
+    
         collectionView.reloadData()
         updatePlaceholder()
     }
@@ -206,11 +215,20 @@ final class MainScreenViewController: UIViewController{
         completedTrackerIds.contains(tracker.id)
     }
     
+    //MARK: - Загрушка
     // прячет и показывает заглушку
     private func updatePlaceholder() {
         let isEmpty = visibleCategories.isEmpty
-        backgroundStar.isHidden = !isEmpty
+        backgroundImage.isHidden = !isEmpty
         textLabel.isHidden = !isEmpty
+        
+        if visibleCategories.isEmpty && !searchingText.isEmpty {
+            backgroundImage.image = UIImage(named: "nothingFound")
+            textLabel.text = NSLocalizedString("trackers.search.emptyState.title", comment: "Search found nothing")
+        } else {
+            backgroundImage.image = UIImage(named: "star")
+            textLabel.text = NSLocalizedString("trackers.emptyState.title", comment: "No trackers")
+        }
     }
     
     // MARK: настройки коллекции
