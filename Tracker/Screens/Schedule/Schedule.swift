@@ -1,5 +1,18 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let titleFontSize: CGFloat = 16   // размер шрифта заголовка
+    static let titleTopInset: CGFloat = 27   // отступ заголовка сверху
+    static let buttonCornerRadius: CGFloat = 16   // скругление кнопки
+    static let buttonHeight: CGFloat = 60   // высота кнопки
+    static let buttonSideInset: CGFloat = 20   // отступ кнопки от краёв
+    static let bottomInset: CGFloat = 16   // отступ снизу (кнопка и таблица)
+    static let rowHeight: CGFloat = 75   // высота строки таблицы
+    static let sideInset: CGFloat = 16   // отступ таблицы и разделителей от краёв
+    static let tableTopSpacing: CGFloat = 38   // расстояние от заголовка до таблицы
+}
+
 
 final class ScheduleViewController: UIViewController {
     
@@ -8,7 +21,7 @@ final class ScheduleViewController: UIViewController {
     
     private let days = Weekday.allCases
 
-    private var selectedDays = Set<Weekday>()
+    var selectedDays = Set<Weekday>()
     
     private let titleLabel = UILabel()
     private let tableView = UITableView(frame: .zero, style: .plain)
@@ -25,12 +38,12 @@ final class ScheduleViewController: UIViewController {
     
     private func setupTitle() {
         titleLabel.text = NSLocalizedString("schedule.title", comment: "Title of the Schedule screen")
-        titleLabel.font = .systemFont(ofSize: 16, weight: .medium)
+        titleLabel.font = .systemFont(ofSize: Constants.titleFontSize, weight: .medium)
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(titleLabel)
         
         NSLayoutConstraint.activate([
-            titleLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 27),
+            titleLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: Constants.titleTopInset),
             titleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor)
         ])
     }
@@ -39,23 +52,23 @@ final class ScheduleViewController: UIViewController {
         doneButton.setTitle(NSLocalizedString("button.done", comment: "Title of the Done button"), for: .normal)
         doneButton.setTitleColor(.ypWhite, for: .normal)
         doneButton.backgroundColor = .ypBlack
-        doneButton.layer.cornerRadius = 16
+        doneButton.layer.cornerRadius = Constants.buttonCornerRadius
         doneButton.addTarget(self, action: #selector(doneTapped), for: .touchUpInside)
         doneButton.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(doneButton)
         
         NSLayoutConstraint.activate([
-            doneButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            doneButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-            doneButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16),
-            doneButton.heightAnchor.constraint(equalToConstant: 60)
+            doneButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.buttonSideInset),
+            doneButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.buttonSideInset),
+            doneButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.bottomInset),
+            doneButton.heightAnchor.constraint(equalToConstant: Constants.buttonHeight)
         ])
     }
     
     private func setupTableView() {
         tableView.backgroundColor = .clear
-        tableView.rowHeight = 75
-        tableView.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+        tableView.rowHeight = Constants.rowHeight
+        tableView.separatorInset = UIEdgeInsets(top: 0, left: Constants.sideInset, bottom: 0, right: Constants.sideInset)
         tableView.register(ScheduleCell.self, forCellReuseIdentifier: ScheduleCell.identifier)
         tableView.dataSource = self
         
@@ -63,10 +76,10 @@ final class ScheduleViewController: UIViewController {
         view.addSubview(tableView)
         
         NSLayoutConstraint.activate([
-            tableView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 38),
-            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
-            tableView.bottomAnchor.constraint(equalTo: doneButton.topAnchor, constant: -16)
+            tableView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: Constants.tableTopSpacing),
+            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.sideInset),
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.sideInset),
+            tableView.bottomAnchor.constraint(equalTo: doneButton.topAnchor, constant: -Constants.bottomInset)
         ])
     }
     
@@ -119,7 +132,7 @@ extension ScheduleViewController: UITableViewDataSource {
         
         cell.separatorInset = isLast
             ? UIEdgeInsets(top: 0, left: 0, bottom: 0, right: .greatestFiniteMagnitude)
-            : UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+            : UIEdgeInsets(top: 0, left: Constants.sideInset, bottom: 0, right: Constants.sideInset)
         
         return cell
     }

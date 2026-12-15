@@ -43,7 +43,9 @@ final class TabBarController: UITabBarController {
             selectedImage: nil
         )
 
-        let statistics = UINavigationController(rootViewController: StatisticsViewController())
+        let statistics = UINavigationController(rootViewController: StatisticsViewController(
+            trackerRecordStore: trackerRecordStore
+        ))
         statistics.tabBarItem = UITabBarItem(
             title: NSLocalizedString("tabBar.statistics", comment: "Title of the Statistics tab in the tab bar"),
             image: UIImage(systemName: "hare.fill"),

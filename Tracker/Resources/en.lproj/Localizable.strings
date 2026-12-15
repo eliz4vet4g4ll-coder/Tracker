@@ -55,8 +55,27 @@
 "weekday.saturday.short" = "Sat";
 "weekday.sunday.short" = "Sun";
 
-
+/* Statistics screen */
 "statistics.emptyState.title" = "There’s nothing to analyze yet";
 "statistics.title" = "Statistics";
+"statistics.bestPeriod" = "The best period";
+"statistics.perfectDays" = "Perfect days";
+"statistics.completed" = "Trackers completed";
+"statistics.averageValue" = "Average value";
 
+/* Context menu */
+"contextMenu.edit" = "Edit";
+"contextMenu.delete" = "Delete";
+"deleteTracker.message" = "Are you sure you want to delete the tracker?";
 
+/* Edit habit screen */
+"editHabit.title" = "Edit habit";
+"button.save" = "Save";
+
+/* Filters */
+"filters.button" = "Filters";
+"filters.title" = "Filters";
+"filters.all" = "All trackers";
+"filters.today" = "Trackers for today";
+"filters.completed" = "Completed";
+"filters.uncompleted" = "Not completed";

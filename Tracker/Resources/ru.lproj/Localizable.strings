@@ -55,6 +55,27 @@
 "weekday.saturday.short" = "Сб";
 "weekday.sunday.short" = "Вс";
 
-
+/* Statistics screen */
 "statistics.emptyState.title" = "Анализировать пока нечего";
-"statistics.title" = "Стастистика";
+"statistics.title" = "Статистика";
+"statistics.bestPeriod" = "Лучший период";
+"statistics.perfectDays" = "Идеальные дни";
+"statistics.completed" = "Трекеров завершено";
+"statistics.averageValue" = "Среднее значение";
+
+/* Context menu */
+"contextMenu.edit" = "Редактировать";
+"contextMenu.delete" = "Удалить";
+"deleteTracker.message" = "Уверены что хотите удалить трекер?";
+
+/* Edit habit screen */
+"editHabit.title" = "Редактирование привычки";
+"button.save" = "Сохранить";
+
+/* Filters */
+"filters.button" = "Фильтры";
+"filters.title" = "Фильтры";
+"filters.all" = "Все трекеры";
+"filters.today" = "Трекеры на сегодня";
+"filters.completed" = "Завершенные";
+"filters.uncompleted" = "Не завершенные";

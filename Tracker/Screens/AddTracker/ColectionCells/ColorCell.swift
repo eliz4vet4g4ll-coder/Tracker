@@ -1,5 +1,13 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let cornerRadius: CGFloat = 8   // скругление квадрата и рамки
+    static let colorSize: CGFloat = 40   // размер цветного квадрата
+    static let selectedBorderWidth: CGFloat = 3   // толщина рамки у выбранного цвета
+    static let borderAlpha: CGFloat = 0.3   // прозрачность рамки
+}
+
 final class ColorCell: UICollectionViewCell {
 
     // MARK: - Static Properties
@@ -10,7 +18,7 @@ final class ColorCell: UICollectionViewCell {
     // замыкание - создание окошка
     private let colorView: UIView = {
         let view = UIView()
-        view.layer.cornerRadius = 8
+        view.layer.cornerRadius = Constants.cornerRadius
         view.layer.masksToBounds = true
         return view
     }()
@@ -31,8 +39,8 @@ final class ColorCell: UICollectionViewCell {
     // заполнение ячейки
     func configure(color: UIColor, isSelected: Bool) {
         colorView.backgroundColor = color
-        contentView.layer.borderWidth = isSelected ? 3 : 0
-        contentView.layer.borderColor = color.withAlphaComponent(0.3).cgColor
+        contentView.layer.borderWidth = isSelected ? Constants.selectedBorderWidth : 0
+        contentView.layer.borderColor = color.withAlphaComponent(Constants.borderAlpha).cgColor
     }
 
     // MARK: - Private Methods
@@ -44,7 +52,7 @@ final class ColorCell: UICollectionViewCell {
     }
 
     private func configureAppearance() {
-        contentView.layer.cornerRadius = 8
+        contentView.layer.cornerRadius = Constants.cornerRadius
         contentView.layer.masksToBounds = true
     }
 
@@ -59,8 +67,8 @@ final class ColorCell: UICollectionViewCell {
         NSLayoutConstraint.activate([
             colorView.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             colorView.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
-            colorView.widthAnchor.constraint(equalToConstant: 40),
-            colorView.heightAnchor.constraint(equalToConstant: 40)
+            colorView.widthAnchor.constraint(equalToConstant: Constants.colorSize),
+            colorView.heightAnchor.constraint(equalToConstant: Constants.colorSize)
         ])
     }
 }
