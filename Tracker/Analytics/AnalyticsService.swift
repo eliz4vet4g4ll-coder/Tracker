@@ -2,9 +2,9 @@ import Foundation
 import AppMetricaCore
 
 enum AnalyticsEvent: String {
-    case open    // экран открылся
-    case close   // экран закрылся
-    case click   // нажали на кнопку
+    case open
+    case close
+    case click
 }
 
 enum AnalyticsScreen: String {
