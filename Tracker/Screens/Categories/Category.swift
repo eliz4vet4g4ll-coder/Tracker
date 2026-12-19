@@ -1,5 +1,23 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let titleFontSize: CGFloat = 16   // размер шрифта заголовка
+    static let titleTopInset: CGFloat = 13   // отступ заголовка сверху
+    static let buttonCornerRadius: CGFloat = 16   // скругление кнопки
+    static let buttonHeight: CGFloat = 60   // высота кнопки
+    static let buttonSideInset: CGFloat = 20   // отступ кнопки от краёв
+    static let buttonBottomInset: CGFloat = 20   // отступ кнопки снизу
+    static let sheetCornerRadius: CGFloat = 16   // скругление открываемого экрана
+    static let placeholderTopSpacing: CGFloat = 232   // расстояние от заголовка до звезды
+    static let placeholderFontSize: CGFloat = 12   // шрифт текста под звездой
+    static let placeholderTextSpacing: CGFloat = 8   // расстояние от звезды до текста
+    static let rowHeight: CGFloat = 75   // высота строки таблицы
+    static let tableTopSpacing: CGFloat = 38   // расстояние от заголовка до таблицы
+    static let sideInset: CGFloat = 16   // отступ таблицы от краёв
+    static let tableBottomSpacing: CGFloat = 16   // расстояние от таблицы до кнопки
+}
+
 final class CategoryViewController: UIViewController{
     var onCategorySelected: ((String) -> Void)?
     private let viewModel: CategoryViewModel    // подключаем подель
@@ -22,33 +40,33 @@ final class CategoryViewController: UIViewController{
     }
     
     // MARK: - Layouts
-    func setTextLAbel(){
-        textLabel.text = "Категория"
-        textLabel.font = .systemFont(ofSize: 16, weight: .medium)
+    func setupTextLabel(){
+        textLabel.text = NSLocalizedString("category.title", comment: "Title of the Category screen")
+        textLabel.font = .systemFont(ofSize: Constants.titleFontSize, weight: .medium)
         textLabel.textColor = .label
         textLabel.numberOfLines = 0
         
         textLabel.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(textLabel)
         
-        textLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 13).isActive = true
+        textLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: Constants.titleTopInset).isActive = true
         textLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
     }
     
-    func setAddCategoryButton(){
-        addCategoryButton.setTitle("Добавить категорию", for: .normal)
+    func setupAddCategoryButton(){
+        addCategoryButton.setTitle(NSLocalizedString("category.addButton", comment: "Title of the Add category button"), for: .normal)
         addCategoryButton.setTitleColor(.ypWhite, for: .normal)
         addCategoryButton.backgroundColor = .ypBlack
-        addCategoryButton.layer.cornerRadius = 16
+        addCategoryButton.layer.cornerRadius = Constants.buttonCornerRadius
         
         addCategoryButton.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(addCategoryButton)
         
         NSLayoutConstraint.activate([
-            addCategoryButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            addCategoryButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-            addCategoryButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20),
-            addCategoryButton.heightAnchor.constraint(equalToConstant: 60)
+            addCategoryButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.buttonSideInset),
+            addCategoryButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.buttonSideInset),
+            addCategoryButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.buttonBottomInset),
+            addCategoryButton.heightAnchor.constraint(equalToConstant: Constants.buttonHeight)
         ])
        addCategoryButton.addTarget(self, action: #selector(addButtonTapped(_:)), for: .touchUpInside)
     }
@@ -58,7 +76,7 @@ final class CategoryViewController: UIViewController{
         newCategory.modalPresentationStyle = .pageSheet
         if let sheet = newCategory.sheetPresentationController {
             sheet.detents = [.large()]
-            sheet.preferredCornerRadius = 16
+            sheet.preferredCornerRadius = Constants.sheetCornerRadius
             sheet.prefersGrabberVisible = false
         }
         
@@ -70,7 +88,7 @@ final class CategoryViewController: UIViewController{
         present(newCategory, animated: true)
     }
     
-    private func setStar(){
+    private func setupStar(){
         star = {
             let imageView = UIImageView()
             imageView.image = UIImage(named: "star")
@@ -81,27 +99,27 @@ final class CategoryViewController: UIViewController{
         view.addSubview(star)
         
         NSLayoutConstraint.activate([
-            star.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: 232),
+            star.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: Constants.placeholderTopSpacing),
             star.centerXAnchor.constraint(equalTo: view.centerXAnchor)])
     }
     
-    func setSenterText(){
+    func setupCenterText(){
         centerText.numberOfLines = 0
-        centerText.text = "Привычки и события можно\nобъединить по смыслу"
+        centerText.text = NSLocalizedString("category.emptyState.title", comment: "Empty state text on the Category screen when there are no categories")
         centerText.textColor = .ypBlack
-        centerText.font = .systemFont(ofSize: 12, weight: .medium)
+        centerText.font = .systemFont(ofSize: Constants.placeholderFontSize, weight: .medium)
         centerText.textAlignment = .center
         
         centerText.translatesAutoresizingMaskIntoConstraints = false
         self.view.addSubview(centerText)
         
-        centerText.topAnchor.constraint(equalTo: star.bottomAnchor, constant: 8).isActive = true
+        centerText.topAnchor.constraint(equalTo: star.bottomAnchor, constant: Constants.placeholderTextSpacing).isActive = true
         centerText.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
     }
     
-    func setTableView() {
+    func setupTableView() {
             tableView.backgroundColor = .clear
-            tableView.rowHeight = 75
+            tableView.rowHeight = Constants.rowHeight
             tableView.register(CategoryCell.self, forCellReuseIdentifier: CategoryCell.reuseIdentifier)   // своя ячейка
             tableView.dataSource = self
             tableView.delegate = self
@@ -110,10 +128,10 @@ final class CategoryViewController: UIViewController{
             view.addSubview(tableView)
             
             NSLayoutConstraint.activate([
-                tableView.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: 38),
-                tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-                tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
-                tableView.bottomAnchor.constraint(equalTo: addCategoryButton.topAnchor, constant: -16)
+                tableView.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: Constants.tableTopSpacing),
+                tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.sideInset),
+                tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.sideInset),
+                tableView.bottomAnchor.constraint(equalTo: addCategoryButton.topAnchor, constant: -Constants.tableBottomSpacing)
             ])
         }
 
@@ -126,13 +144,12 @@ final class CategoryViewController: UIViewController{
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
-        
-        setTextLAbel()
-        setAddCategoryButton()
-        setStar()
-        setSenterText()
-        setTableView()
+        view.backgroundColor = .ypWhite
+        setupTextLabel()
+        setupAddCategoryButton()
+        setupStar()
+        setupCenterText()
+        setupTableView()
         
         bindViewModel()   // подписываемся на ViewModel
         updatePlaceholder()   // первый показ: категории уже загружены в init ViewModel

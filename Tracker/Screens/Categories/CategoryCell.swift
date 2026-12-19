@@ -1,5 +1,12 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let titleFontSize: CGFloat = 17   // размер шрифта названия
+    static let sideInset: CGFloat = 16   // отступ от краёв ячейки
+    static let titleToCheckmarkSpacing: CGFloat = 8   // расстояние от текста до галочки
+}
+
 final class CategoryCell: UITableViewCell {
     static let reuseIdentifier = "CategoryCell"   // по id находит ячейку
 
@@ -11,11 +18,11 @@ final class CategoryCell: UITableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
 
-        backgroundColor = .ypDayBackground
+        backgroundColor = .ypBackground
         selectionStyle = .none  // не подсвечивается при нажатии
 
-        setCheckmark()
-        setTitleLabel()
+        setupCheckmark()
+        setupTitleLabel()
     }
 
     @available(*, unavailable)
@@ -24,28 +31,28 @@ final class CategoryCell: UITableViewCell {
     }
 
     // MARK: - Layouts
-    private func setTitleLabel() {
-        titleLabel.font = .systemFont(ofSize: 17)
+    private func setupTitleLabel() {
+        titleLabel.font = .systemFont(ofSize: Constants.titleFontSize)
         titleLabel.textColor = .ypBlack
 
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(titleLabel)
 
         NSLayoutConstraint.activate([
-            titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
-            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: checkmark.leadingAnchor, constant: -8),
+            titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: Constants.sideInset),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: checkmark.leadingAnchor, constant: -Constants.titleToCheckmarkSpacing),
             titleLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor)
         ])
     }
 
-    private func setCheckmark() {
+    private func setupCheckmark() {
         checkmark.tintColor = .ypBlue
 
         checkmark.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(checkmark)
 
         NSLayoutConstraint.activate([
-            checkmark.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            checkmark.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -Constants.sideInset),
             checkmark.centerYAnchor.constraint(equalTo: contentView.centerYAnchor)
         ])
     }

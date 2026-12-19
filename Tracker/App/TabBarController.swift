@@ -38,14 +38,16 @@ final class TabBarController: UITabBarController {
             trackerRecordStore: trackerRecordStore
         ))
         trackers.tabBarItem = UITabBarItem(
-            title: "Трекеры",
+            title: NSLocalizedString("tabBar.trackers", comment: "Title of the Trackers tab in the tab bar"),
             image: UIImage(systemName: "record.circle.fill"),
             selectedImage: nil
         )
 
-        let statistics = UINavigationController(rootViewController: StatisticsViewController())
+        let statistics = UINavigationController(rootViewController: StatisticsViewController(
+            trackerRecordStore: trackerRecordStore
+        ))
         statistics.tabBarItem = UITabBarItem(
-            title: "Статистика",
+            title: NSLocalizedString("tabBar.statistics", comment: "Title of the Statistics tab in the tab bar"),
             image: UIImage(systemName: "hare.fill"),
             selectedImage: nil
         )
