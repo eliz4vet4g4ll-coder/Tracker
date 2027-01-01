@@ -1,5 +1,11 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let emojiFontSize: CGFloat = 32   // размер эмодзи
+    static let cornerRadius: CGFloat = 16   // скругление фона выбранной ячейки
+}
+
 final class EmojiCell: UICollectionViewCell {
 
     // MARK: - Static Properties
@@ -10,7 +16,7 @@ final class EmojiCell: UICollectionViewCell {
     // замыкание
     private let emojiLabel: UILabel = {
         let label = UILabel()
-        label.font = .systemFont(ofSize: 32)
+        label.font = .systemFont(ofSize: Constants.emojiFontSize)
         label.textAlignment = .center
         return label
     }()
@@ -43,7 +49,7 @@ final class EmojiCell: UICollectionViewCell {
     }
 
     private func configureAppearance() {
-        contentView.layer.cornerRadius = 16
+        contentView.layer.cornerRadius = Constants.cornerRadius
         contentView.layer.masksToBounds = true
     }
 

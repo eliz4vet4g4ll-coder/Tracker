@@ -110,6 +110,34 @@ final class TrackerStore: NSObject {
         category.title = title
         return category
     }
+    
+    // MARK: - Удаляем трекер из бд
+    func deleteTracker(id: UUID) throws {
+        let request = TrackerCoreData.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", id as CVarArg)   // ищем трекер по id
+        
+        let trackers = try context.fetch(request)
+        trackers.forEach { context.delete($0) }   // помечаем на удаление
+        try context.save()
+    }
+    
+    // MARK: - Обновляем трекер в бд
+    func updateTracker(_ tracker: Tracker, categoryTitle: String) throws {
+        let request = TrackerCoreData.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", tracker.id as CVarArg)   // ищем по id
+        guard let trackerCoreData = try context.fetch(request).first else { return }
+
+        trackerCoreData.name = tracker.name
+        trackerCoreData.emoji = tracker.emoji
+        trackerCoreData.color = tracker.color.hexString
+        trackerCoreData.schedule = tracker.schedule
+            .map { String($0.rawValue) }
+            .joined(separator: ",")
+        trackerCoreData.trackerCategory = try fetchOrCreateCategory(title: categoryTitle)
+
+        try context.save()
+    }
+
 }
 
 

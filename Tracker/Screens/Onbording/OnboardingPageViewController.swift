@@ -1,5 +1,12 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let textFontSize: CGFloat = 32   // размер шрифта текста
+    static let textTopInset: CGFloat = 432   // отступ текста сверху
+    static let sideInset: CGFloat = 16   // отступ текста от краёв
+}
+
 final class OnboardingPageViewController: UIViewController {
 
     // входящие данные
@@ -28,13 +35,13 @@ final class OnboardingPageViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        setBackgroundImage()
-        setText()
+        setupBackgroundImage()
+        setupText()
     }
 
     // MARK: - Настройка экрана
 
-    private func setBackgroundImage() {
+    private func setupBackgroundImage() {
         backgroundImageView.image = UIImage(named: imageName)
         backgroundImageView.contentMode = .scaleAspectFill
 
@@ -49,9 +56,9 @@ final class OnboardingPageViewController: UIViewController {
         ])
     }
 
-    private func setText() {
+    private func setupText() {
         text.text = titleText
-        text.font = UIFont.systemFont(ofSize: 32, weight: .bold)
+        text.font = UIFont.systemFont(ofSize: Constants.textFontSize, weight: .bold)
         text.numberOfLines = 0
         text.textAlignment = .center
 
@@ -59,9 +66,9 @@ final class OnboardingPageViewController: UIViewController {
         view.addSubview(text)
 
         NSLayoutConstraint.activate([
-            text.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 432),
-            text.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            text.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
+            text.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: Constants.textTopInset),
+            text.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.sideInset),
+            text.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.sideInset)
         ])
     }
 }

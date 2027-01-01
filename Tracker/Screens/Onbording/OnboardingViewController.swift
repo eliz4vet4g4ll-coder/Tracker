@@ -1,15 +1,24 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let buttonCornerRadius: CGFloat = 16   // скругление кнопки
+    static let buttonHeight: CGFloat = 60   // высота кнопки
+    static let buttonSideInset: CGFloat = 20   // отступ кнопки от краёв
+    static let buttonBottomInset: CGFloat = 50   // отступ кнопки снизу
+    static let pageControlBottomSpacing: CGFloat = 24   // расстояние от точек до кнопки
+}
+
 final class OnboardingViewController: UIPageViewController{
     
     // MARK: - Private Properties
     private lazy var startButton: UIButton = {
         let button = UIButton()
 
-        button.setTitle("Вот это технологии!", for: .normal)
+        button.setTitle(NSLocalizedString("onboarding.button", comment: "Title of the button that finishes onboarding"), for: .normal)
         button.setTitleColor(.ypWhite, for: .normal)
         button.backgroundColor = .ypBlack
-        button.layer.cornerRadius = 16
+        button.layer.cornerRadius = Constants.buttonCornerRadius
         button.translatesAutoresizingMaskIntoConstraints = false
 
         button.addTarget(
@@ -23,9 +32,9 @@ final class OnboardingViewController: UIPageViewController{
     // регистрация страниц
     private lazy var pages: [UIViewController] = [
         OnboardingPageViewController(imageName: "OnboardingBlueScreen",
-                         text: "Отслеживайте только то, что хотите"),
+                         text: NSLocalizedString("onboarding.page1.text", comment: "Text on the first onboarding page")),
         OnboardingPageViewController(imageName: "OnboardingRedScreen",
-                         text: "Даже если это не литры воды и йога")
+                         text: NSLocalizedString("onboarding.page2.text", comment: "Text on the second onboarding page"))
     ]
     
     // счетчик страниц
@@ -45,6 +54,8 @@ final class OnboardingViewController: UIPageViewController{
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        overrideUserInterfaceStyle = .light   // экран всегда в светлой теме
+        
         setupStartButton()
         setupPageViewController()
     }
@@ -62,7 +73,7 @@ final class OnboardingViewController: UIPageViewController{
         view.addSubview(pageControl)
         
         NSLayoutConstraint.activate([
-            pageControl.bottomAnchor.constraint(equalTo: startButton.topAnchor, constant: -24),
+            pageControl.bottomAnchor.constraint(equalTo: startButton.topAnchor, constant: -Constants.pageControlBottomSpacing),
             pageControl.centerXAnchor.constraint(equalTo: view.centerXAnchor)
         ])
         }
@@ -74,10 +85,10 @@ final class OnboardingViewController: UIPageViewController{
         view.addSubview(startButton)
         
         NSLayoutConstraint.activate([
-            startButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            startButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-            startButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -50),
-            startButton.heightAnchor.constraint(equalToConstant: 60)
+            startButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.buttonSideInset),
+            startButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.buttonSideInset),
+            startButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -Constants.buttonBottomInset),
+            startButton.heightAnchor.constraint(equalToConstant: Constants.buttonHeight)
         ])
     }
 

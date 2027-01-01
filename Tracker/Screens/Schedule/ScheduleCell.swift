@@ -1,5 +1,11 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let cornerRadius: CGFloat = 16   // скругление ячейки
+    static let sideInset: CGFloat = 16   // отступ от краёв ячейки
+}
+
 final class ScheduleCell: UITableViewCell {
     static let identifier = "ScheduleCell"
     
@@ -12,9 +18,9 @@ final class ScheduleCell: UITableViewCell {
         selectionStyle = .none
         
         // фон и скругления у самой ячейки, а не у contentView
-        backgroundColor = .ypDayBackground
+        backgroundColor = .ypBackground
         layer.masksToBounds = true
-        layer.cornerRadius = 16
+        layer.cornerRadius = Constants.cornerRadius
         
         daySwitch.onTintColor = .ypBlue
         
@@ -24,10 +30,10 @@ final class ScheduleCell: UITableViewCell {
         }
         
         NSLayoutConstraint.activate([
-            titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: Constants.sideInset),
             titleLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
             
-            daySwitch.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            daySwitch.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -Constants.sideInset),
             daySwitch.centerYAnchor.constraint(equalTo: contentView.centerYAnchor)
         ])
     }

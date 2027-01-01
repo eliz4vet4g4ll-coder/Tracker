@@ -1,5 +1,11 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let cornerRadius: CGFloat = 16   // скругление поля
+    static let sideInset: CGFloat = 16   // отступ текста от краёв
+}
+
 final class TextFieldCell: UICollectionViewCell {
 
     // MARK: - Static Properties
@@ -15,7 +21,7 @@ final class TextFieldCell: UICollectionViewCell {
 
     private lazy var textField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Введите название трекера"
+        textField.placeholder = NSLocalizedString("newHabit.name.placeholder", comment: "Placeholder of the tracker name text field")
         textField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
         return textField
     }()
@@ -47,8 +53,8 @@ final class TextFieldCell: UICollectionViewCell {
     }
 
     private func configureAppearance() {
-        contentView.backgroundColor = .ypDayBackground
-        contentView.layer.cornerRadius = 16
+        contentView.backgroundColor = .ypBackground
+        contentView.layer.cornerRadius = Constants.cornerRadius
         contentView.layer.masksToBounds = true
     }
 
@@ -61,8 +67,8 @@ final class TextFieldCell: UICollectionViewCell {
 
     private func setupConstraints() {
         NSLayoutConstraint.activate([
-            textField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
-            textField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            textField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: Constants.sideInset),
+            textField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -Constants.sideInset),
             textField.centerYAnchor.constraint(equalTo: contentView.centerYAnchor)
         ])
     }

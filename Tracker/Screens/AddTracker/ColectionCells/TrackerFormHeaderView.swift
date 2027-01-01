@@ -1,5 +1,11 @@
 import UIKit
 
+// MARK: - Constants
+private enum Constants {
+    static let titleFontSize: CGFloat = 19   // размер шрифта заголовка
+    static let titleLeadingInset: CGFloat = 28   // отступ заголовка слева
+}
+
 final class TrackerFormHeaderView: UICollectionReusableView {
 
     // MARK: - Static Properties
@@ -10,7 +16,7 @@ final class TrackerFormHeaderView: UICollectionReusableView {
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.font = .systemFont(ofSize: 19, weight: .bold)
+        label.font = .systemFont(ofSize: Constants.titleFontSize, weight: .bold)
         return label
     }()
 
@@ -48,7 +54,7 @@ final class TrackerFormHeaderView: UICollectionReusableView {
 
     private func setupConstraints() {
         NSLayoutConstraint.activate([
-            titleLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 28),
+            titleLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.titleLeadingInset),
             titleLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
     }
